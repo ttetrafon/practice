@@ -1,0 +1,43 @@
+body {
+  margin: 10%;
+  padding: 10%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background-color: black;
+}
+
+section {
+  /* border: 1px solid beige; */
+  border-radius: 10px;
+  background-color: gray;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(var(--gallery-columns, 3), 1fr);
+  gap: 12px;
+
+  &:has(> :nth-child(even):last-child) {
+    background-color: darksalmon;
+  }
+
+  &:has(> :nth-child(even):last-child):not(:has(> :nth-child(6))) {
+    --gallery-columns: 2;
+  }
+
+  &:has(> :nth-child(5)) {
+    background-color: teal;
+  }
+
+  &:has(> :nth-child(7)) {
+    --gallery-columns: 4;
+  }
+}
+
+div {
+  padding: 12px;
+  background-color: darkgrey;
+  border-radius: 10px;
+  border: 1px solid beige;
+}
